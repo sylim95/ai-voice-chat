@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실시간 음성 채팅</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="chat-header">
+            <h1>실시간 음성 채팅</h1>
+            <div class="app-selector">
+                <label for="appSelect">사용할 앱을 선택하세요:</label>
+                <select id="appSelect">
+                    <option value="">-- 선택하세요 --</option>
+                    <option value="app1">일기 쓰기</option>
+                    <option value="app2">스무고개</option>
+                </select>
+                <button id="appSelectButton">앱 선택</button>
+            </div>
+            <div class="status" id="status">준비됨</div>
+        </div>
+        
+        <div id="chatSection" style="display: none;">
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <p>마이크 버튼을 클릭하거나 아래 입력창에 입력해주세요!</p>
+                </div>
+            </div>
+        
+            <div id="suggested-buttons" class="suggested-buttons"></div>
+        
+            <!-- 음성 인식 결과 상단 고정 -->
+            <div class="current-transcript" id="currentTranscript">
+                <div class="transcript-label">실시간 음성 인식:</div>
+                <div class="transcript-text" id="transcriptText"></div>
+            </div>
+        
+            <!-- 텍스트 입력 -->
+            <div class="chat-footer">
+                <div class="text-input-area">
+                    <input type="text" id="textInput" placeholder="메시지를 입력하세요..." />
+                    <button id="sendButton">보내기</button>
+                </div>
+            </div>
+        
+            <!-- 제어 버튼 -->
+            <div class="controls">
+                <button id="micButton" class="mic-button">
+                    <span class="mic-icon">🎤</span>
+                    <span class="mic-text">음성 시작</span>
+                    <span class="mic-status" id="micStatus"></span>
+                </button>
+                <button id="clearButton" class="clear-button">대화 초기화</button>
+
+                <button id="endConversationButton" class="end-button">일기 작성 요청</button>
+            </div>
+        </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
